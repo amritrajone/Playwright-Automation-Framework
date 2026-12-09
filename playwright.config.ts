@@ -30,7 +30,7 @@ export default defineConfig({
     use: {
         baseURL: process.env.URL || "https://opensource-demo.orangehrmlive.com/",
         browserName: "chromium",
-        headless: false,
+        headless: !!process.env.CI,
 
         viewport: {
             width: 1920,
