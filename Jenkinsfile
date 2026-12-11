@@ -8,7 +8,6 @@ pipeline {
     }
 
     environment {
-        URL = 'https://opensource-demo.orangehrmlive.com/'
         USERNAME = credentials('orangehrm-username')
         PASSWORD = credentials('orangehrm-password')
     }
