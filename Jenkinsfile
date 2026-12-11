@@ -13,6 +13,11 @@ pipeline {
         PASSWORD = credentials('orangehrm-password')
     }
 
+    options {
+        timeout(time: 30, unit: 'MINUTES')
+        timestamps()
+    }
+
     stages {
         stage('Environment Check') {
             steps {
@@ -60,6 +65,8 @@ pipeline {
                 jdk: '',
                 results: [[path: 'allure-results']]
             ])
+
+            cleanWs()
         }
     }
 }
